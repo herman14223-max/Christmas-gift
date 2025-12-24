@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stupid’s Christmas Trial</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #0b0b0b, #1c0000);
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+    h1 {
+        margin-top: 12px;
+        color: #ff6b6b;
+    }
+    #score, #iq {
+        font-size: 18px;
+        margin: 6px;
+    }
+    .heart {
+        position: absolute;
+        font-size: 32px;
+        cursor: pointer;
+        animation: fall 3.2s linear forwards;
+    }
+    @keyframes fall {
+        from { top: -40px; }
+        to { top: 100vh; }
+    }
+    .roast {
+        position: fixed;
+        bottom: 20px;
+        width: 100%;
+        font-size: 18px;
+        color: #ff9a9a;
+        animation: fade 2s forwards;
+    }
+    @keyframes fade {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+    #end {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.92);
+        padding: 30px;
+        border-radius: 15px;
+        width: 85%;
+        max-width: 380px;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+</style>
+</head>
+<body>
+
+<h1>Stupid’s Christmas Trial</h1>
+<div id="score">Hearts Caught: 0</div>
+<div id="iq">IQ Level: 100</div>
+<p>(Instructions are simple. Still struggling.)</p>
+
+<div id="end"></div>
+
+<script>
+let score = 0;
+let iq = 100;
+let gameTime = 20;
+
+const roasts = [
+    "Stupid missed again",
+    "That heart had zero fear of you",
+    "I explained this already, Stupid",
+    "Are you lagging or just you?",
+    "That was painful to watch",
+    "Confidence high, accuracy nonexistent",
+    "You’re clicking like it owes you money"
+];
+
+function showRoast(text) {
+    const roast = document.createElement("div");
+    roast.className = "roast";
+    roast.innerText = text;
+    document.body.appendChild(roast);
+    setTimeout(() => roast.remove(), 2000);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * (window.innerWidth - 30) + "px";
+
+    heart.onclick = () => {
+        score++;
+        document.getElementById("score").innerText = "Hearts Caught: " + score;
+        heart.remove();
+    };
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        if (document.body.contains(heart)) {
+            heart.remove();
+            iq -= 5;
+            document.getElementById("iq").innerText = "IQ Level: " + iq;
+            showRoast(roasts[Math.floor(Math.random() * roasts.length)]);
+        }
+    }, 3200);
+}
+
+const heartInterval = setInterval(createHeart, 650);
+
+setTimeout(() => {
+    clearInterval(heartInterval);
+    document.querySelectorAll(".heart").forEach(h => h.remove());
+
+    const end = document.getElementById("end");
+    end.style.display = "block";
+    end.innerHTML = `
+        FINAL RESULTS<br><br>
+        Hearts caught: ${score}<br>
+        IQ remaining: ${iq}<br><br>
+
+        Verdict:<br>
+        Objectively terrible performance.<br>
+        Scientifically disappointing.<br><br>
+
+        And yet…<br>
+        out of everyone in this world,<br>
+        <b>you’re still the only idiot I want ❤️</b><br><br>
+
+        Merry Christmas.<br>
+        I love you — even when you miss everything.
+    `;
+}, gameTime * 1000);
+</script>
+
+</body>
+</html>
